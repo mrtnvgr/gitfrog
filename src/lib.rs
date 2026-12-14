@@ -45,8 +45,8 @@ pub enum State {
 }
 
 impl State {
-    pub const fn is_open(&self) -> bool {
-        matches!(self, Self::Open)
+    pub const fn is_active(&self) -> bool {
+        matches!(self, Self::Open | Self::Draft)
     }
 
     pub const fn as_str(&self) -> &str {
