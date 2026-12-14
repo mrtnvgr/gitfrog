@@ -7,7 +7,7 @@ async fn github() {
 
     assert_eq!(info.title, "Add Kitty themes");
     assert_eq!(info.state, State::Merged);
-    assert!(!info.state.is_open());
+    assert!(!info.state.is_active());
 }
 
 #[tokio::test]
@@ -20,7 +20,7 @@ async fn gitlab() {
 
     assert_eq!(info.title, "dovecot: support new `sieve` API in nixpkgs");
     assert_eq!(info.state, State::Merged);
-    assert!(!info.state.is_open());
+    assert!(!info.state.is_active());
 
     let url =
         Url::parse("https://gitlab.com/simple-nixos-mailserver/nixos-mailserver/-/issues/279")
@@ -28,22 +28,22 @@ async fn gitlab() {
     let info2 = Info::from_url(&url).await.unwrap();
 
     assert_eq!(info2.title, "OpenDKIM rights problem");
-    assert_eq!(info2.state, State::Open);
-    assert!(info2.state.is_open());
+    assert_eq!(info2.state, State::Closed);
+    assert!(!info2.state.is_active());
 }
 
 #[tokio::test]
 async fn gitlab_custom() {
-    let url = Url::parse("https://gitlab.freedesktop.org/wayland/wayland/-/issues/369").unwrap();
+    let url = Url::parse("https://gitlab.inria.fr/why3/why3/-/issues/1").unwrap();
     let domain = url.domain().unwrap();
     let status = Host::Gitlab(domain).get(&url).await.unwrap();
 
     assert_eq!(
         status.title,
-        "libwayland-server.so.0.21.0 ends in segfault and then somehow shuts down my system."
+        "editing does not work for non-interactive provers"
     );
     assert_eq!(status.state, State::Closed);
-    assert!(!status.state.is_open());
+    assert!(!status.state.is_active());
 }
 
 #[tokio::test]
@@ -53,7 +53,7 @@ async fn gitea() {
 
     assert_eq!(info.title, "Kitty keyboard protocol broken?");
     assert_eq!(info.state, State::Closed);
-    assert!(!info.state.is_open());
+    assert!(!info.state.is_active());
 
     let url = Url::parse("https://codeberg.org/dnkl/foot/pulls/1640").unwrap();
     let info = Info::from_url(&url).await.unwrap();
@@ -63,7 +63,7 @@ async fn gitea() {
         "sixel: trim trailing, fully transparent sixel rows"
     );
     assert_eq!(info.state, State::Merged);
-    assert!(!info.state.is_open());
+    assert!(!info.state.is_active());
 }
 
 #[tokio::test]
@@ -77,7 +77,7 @@ async fn gitea_custom() {
         "Dynamic Sculpting: Inflate Brush artifacts --- could freeze blender"
     );
     assert_eq!(info.state, State::Open);
-    assert!(info.state.is_open());
+    assert!(info.state.is_active());
 }
 
 #[tokio::test]
